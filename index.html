@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>The 5-Second Challenge — AWS Learning Club × SSITE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Top Brand Header -->
+    <header class="brand-header">
+      <div class="brand-logos">
+        <img
+          src="./assets/aws-logo.png"
+          alt="AWS Learning Club"
+          class="brand-logo"
+          width="46"
+          height="46"
+        />
+        <span class="brand-x" aria-hidden="true">×</span>
+        <img
+          src="./assets/ssite-logo.png"
+          alt="SSITE"
+          class="brand-logo brand-logo--ssite"
+          width="46"
+          height="46"
+        />
+      </div>
+      <div class="brand-text">
+        <span class="brand-line">AWS LEARNING CLUB</span>
+        <span class="brand-line">× SSITE</span>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <section class="hero">
+      <h1 class="hero-title">The 5-second challenge.</h1>
+      <p class="hero-subtitle">Stop at exactly 5.00 seconds to win.</p>
+    </section>
+
+    <!-- Circular Stopwatch Dial -->
+    <section class="dial-section" aria-label="Stopwatch display">
+      <div class="dial" id="dial" data-state="idle">
+        <svg class="dial-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <radialGradient id="dialGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#172234" stop-opacity="0.9" />
+              <stop offset="75%" stop-color="#0e1420" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#0b1019" stop-opacity="1" />
+            </radialGradient>
+          </defs>
+          <circle class="dial-bg" cx="150" cy="150" r="144" fill="url(#dialGlow)" />
+          <circle class="dial-ring" cx="150" cy="150" r="144" fill="none" />
+          <g id="dialTicks"></g>
+        </svg>
+
+        <div class="dial-content">
+          <div class="status-label" id="statusLabel" aria-live="polite">
+            READY TO PLAY
+          </div>
+
+          <div class="time-readout" id="timeReadout" aria-live="polite">
+            00.00
+          </div>
+
+          <div class="unit-label" id="unitLabel">SECONDS</div>
+
+          <div class="target-pill" id="targetPill">
+            TARGET <span class="target-value">05.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Action Button -->
+    <section class="action-section">
+      <button
+        type="button"
+        id="actionBtn"
+        class="action-btn"
+        data-state="idle"
+      >
+        Start challenge
+      </button>
+    </section>
+
+    <!-- Info / Result Card -->
+    <section class="info-card" id="infoCard" data-state="idle" aria-live="polite">
+      <h2 class="card-title" id="cardTitle">One timer. One perfect moment.</h2>
+      <p class="card-body" id="cardBody">
+        Tap Start to begin, then tap Stop.<br />
+        Land on 05.00 seconds to win.
+      </p>
+      <p class="card-note" id="cardNote">
+        Only 05.00 wins. No laps. No pause.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      AWS × SSITE &nbsp;/&nbsp; BOOTH CHALLENGE
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
